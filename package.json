@@ -52,7 +52,7 @@
 		"drizzle-kit": "^0.31.10",
 		"mailosaur": "^11.1.0",
 		"tailwindcss": "^4.2.2",
-		"typescript": "^5.9.3",
+		"typescript": "^6.0.2",
 		"vite": "^7",
 		"wrangler": "^4.75.0"
 	}
