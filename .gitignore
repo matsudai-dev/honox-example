@@ -1,0 +1,12 @@
+**/*.dev.vars
+!**/*.dev.vars.example
+**/*.env*
+!**/*.env.example
+
+.wrangler/
+dist/
+node_modules/
+test/e2e/playwright-report/
+test/e2e/test-results/
+
+vite.config.*.timestamp*

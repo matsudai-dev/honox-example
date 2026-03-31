@@ -1,0 +1,59 @@
+{
+	"name": "honox-example",
+	"private": true,
+	"type": "module",
+	"packageManager": "bun@1.3.11",
+	"workspaces": [
+		"packages/*"
+	],
+	"engines": {
+		"bun": ">=1.3.11"
+	},
+	"scripts": {
+		"precheck": "bun scripts/check-bun-version.js && bun scripts/check-node-version.js",
+		"db:generate": "drizzle-kit generate --name create_tables",
+		"db:create:prod": "wrangler d1 create honox-example-db",
+		"db:migrate:local": "wrangler d1 migrations apply DB --local",
+		"db:migrate:prod": "wrangler d1 migrations apply DB --remote",
+		"db:reset:local": "rm -rf ./.wrangler/state/v3/d1 && bun run db:migrate:local",
+		"r2:create:prod": "wrangler r2 bucket create honox-example-thumbnails",
+		"lint": "biome lint --write --unsafe",
+		"format": "biome format --write",
+		"typecheck": "tsc --noEmit",
+		"test:unit": "bun test app/",
+		"test:integration": "bun test test/integration/",
+		"check": "bun run precheck && bun run lint && bun run fprmat && bun run typecheck && bun run test:unit",
+		"dev": "bun run precheck && vite",
+		"build": "bun run precheck && vite build --mode client && STRIP_TEST_IDS=true vite build",
+		"build:e2e": "bun run precheck && vite build --mode client && vite build",
+		"preview": "bun run precheck && wrangler dev --ip 0.0.0.0",
+		"preview:e2e": "bun test/e2e/setup.ts && wrangler dev --ip 0.0.0.0 --persist-to .wrangler/test-e2e",
+		"test:e2e": "bun run build:e2e && bun run playwright test",
+		"test:e2e:report": "playwright show-report test/e2e/playwright-report --host 0.0.0.0",
+		"deploy": "bun run build && wrangler deploy"
+	},
+	"dependencies": {
+		"@hono/standard-validator": "^0.2.2",
+		"arctic": "^3.7.0",
+		"drizzle-orm": "^0.45.1",
+		"hono": "^4.12.8",
+		"honox": "0.1.55",
+		"resend": "^6.9.4",
+		"zod": "^4.3.6"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.4.8",
+		"@cloudflare/workers-types": "^4.20260317.1",
+		"@hono/vite-build": "^1.10.1",
+		"@hono/vite-dev-server": "^0.25.1",
+		"@playwright/test": "^1.58.2",
+		"@tailwindcss/vite": "^4.2.2",
+		"@types/bun": "^1.3.11",
+		"drizzle-kit": "^0.31.10",
+		"mailosaur": "^11.1.0",
+		"tailwindcss": "^4.2.2",
+		"typescript": "^5.9.3",
+		"vite": "^7",
+		"wrangler": "^4.75.0"
+	}
+}

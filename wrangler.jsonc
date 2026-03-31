@@ -1,0 +1,24 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "honox-example",
+	"main": "./dist/index.js",
+	"compatibility_date": "2026-01-21",
+	"compatibility_flags": ["nodejs_compat"],
+	"assets": {
+		"directory": "./dist"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "honox-example-db",
+			"database_id": "edebcb16-a7e8-421e-9806-6f211b2b054c",
+			"migrations_dir": "./app/db/drizzle"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "THUMBNAILS",
+			"bucket_name": "honox-example-thumbnails"
+		}
+	]
+}

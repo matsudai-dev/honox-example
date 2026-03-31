@@ -1,0 +1,19 @@
+{
+	"files": {
+		"includes": [
+			"**/*.ts",
+			"**/*.tsx",
+			"**/*.css",
+			"**/*.json",
+			"**/*.jsonc",
+			"!.claude",
+			"!.git",
+			"!.github",
+			"!.vscode",
+			"!.wrangler",
+			"!dist",
+			"!node_modules",
+			"!app/style.css"
+		]
+	}
+}
